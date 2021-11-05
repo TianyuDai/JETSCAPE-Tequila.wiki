@@ -12,7 +12,7 @@ My `.bashrc.ext` reads
         alias ls='ls --color=auto'
         alias grep='grep --color=auto'
 
-        export PATH="/global/common/software/m2730/td115/pythia8235/bin:/usr/common/software/darshan/3.1.4/bin:/usr/common/software/altd/2.0/bin:/usr/common/software/bin:/usr/common/mss/bin:/usr    /common/nsg/bin:/global/common/software/m2730/wk42/bin:/opt/cray/pe/mpt/7.7.0/gni/bin:/opt/cray/rca/2.2.18-6.0.7.0_33.3__g2aa4f39.ari/bin:/opt/cray/alps/6.6.43-6.0.7.0_26.4__ga796da3.ari    /sbin:/opt/cray/job/2.2.3-6.0.7.0_44.1__g6c4e934.ari/bin:/opt/cray/pe/craype/2.5.14/bin:/opt/intel/compilers_and_libraries_2018.1.163/linux/bin/intel64:/opt/ovis/bin:/opt/ovis/sbin:/usr/    syscom/nsg/sbin:/usr/syscom/nsg/bin:/opt/cray/pe/modules/3.2.10.6/bin:/usr/local/bin:/usr/bin:/bin:/usr/bin/X11:/usr/games:/usr/lib/mit/bin:/usr/lib/mit/sbin:/opt/cray/pe/bin:/opt/cray/p    e/hdf5/1.10.5.2/INTEL/19.0/bin:$PATH"
+        export PATH="/global/common/software/m2730/td115/pythia8235/bin:/usr/common/software/darshan/3.1.4/bin:/usr/common/software/altd/2.0/bin:/usr/common/software/bin:/usr/common/mss/bin:/usr    /common/nsg/bin:/global/common/software/m2730/wk42/bin:/opt/cray/pe/mpt/7.7.0/gni/bin:/opt/cray/rca/2.2.18-6.0.7.0_33.3__g2aa4f39.ari/bin:/opt/cray/alps/6.6.43-6.0.7.0_26.4__ga796da3.ari    /sbin:/opt/cray/job/2.2.3-6.0.7.0_44.1__g6c4e934.ari/bin:/opt/cray/pe/craype/2.5.14/bin:/opt/intel/compilers_and_libraries_2018.1.163/linux/bin/intel64:/opt/ovis/bin:/opt/ovis/sbin:/usr/    syscom/nsg/sbin:/usr/syscom/nsg/bin:/opt/cray/pe/modules/3.2.10.6/bin:/usr/local/bin:/usr/bin:/bin:/usr/bin/X11:/usr/games:/usr/lib/mit/bin:/usr/lib/mit/sbin:/opt/cray/pe/bin:/opt/cray/pe/hdf5/1.10.5.2/INTEL/19.0/bin:$PATH"
 
         export PYTHIA8=/global/common/software/m2730/td115/pythia8235
         export PYTHIA8DATA=$PYTHIA8/share/Pythia8/xmldoc
@@ -28,6 +28,27 @@ My `.bashrc.ext` reads
 
 - Modify JETSCAPE compile file `JETSCAPE/CMakeLists.txt` to properly find the path to `HDF5`. In the past, I could successfully compile JETSCAPE without modifying `JETSCAPE/CMakeLists.txt`. However, it does not work any more, probably due to some system updates on Nersc side. A quick way to fix this is to copy the hdf5 part from [Trento](https://github.com/keweiyao/trento3d) `CMakeLists.txt` to JETSCAPE `CMakeLists.txt`. The part related to HDF5 should be like
 
-        import numpy as np
-        indented code
-        here we go
+        message("Looking for HDF5 ...")
+        message("${HDF5_ROOT}")
+        # Read HDF5_ROOT either as a CMake option or environment variable.
+        if(NOT HDF5_ROOT)
+            set(HDF5_ROOT $ENV{HDF5_ROOT})
+            set(HDF5_FOUND TRUE)
+        endif()
+ 
+        # If HDF5_ROOT was set, search for the header and libraries in that location,
+        # otherwise try to extract the locations from the h5c++ compiler wrapper.
+        set(HDF5_INCLUDE_HINT "${HDF5_ROOT}/include")
+        set(HDF5_LIBRARY_HINT "${HDF5_ROOT}/lib")
+
+        # Find all required HDF5 components.
+        find_path(HDF5_INCLUDE_DIRS H5Cpp.h HINTS ${HDF5_INCLUDE_HINT})
+        find_library(HDF5_CXX_LIB hdf5_cpp HINTS ${HDF5_LIBRARY_HINT})
+        find_library(HDF5_C_LIB hdf5 HINTS ${HDF5_LIBRARY_HINT})
+        find_library(ZLIB z)
+
+        # Report HDF5 status and set relevant variables if found.
+        include_directories(${HDF5_INCLUDE_DIRS})
+        set( CMAKE_CXX_FLAGS  "${CMAKE_CXX_FLAGS} -DUSE_HDF5" )
+        set( _hdf5_libs ${HDF5_CXX_LIB} ${HDF5_C_LIB} ${ZLIB} ${HDF5_HL_LIBRARIES})
+        message(STATUS "HDF5 include dir and libs : ${HDF5_INCLUDE_DIRS} ${_hdf5_libs} ")
