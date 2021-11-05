@@ -5,6 +5,7 @@ _Thanks to [Weiyao](https://github.com/keweiyao) and [Wenkai](https://github.com
 - Modify `.bashrc.ext` in the home directory. Every time login to Nersc, command lines in `.bashrc.ext` will be automatically operated. Remember to load required modules and set required environment parameters in `.bashrc.ext`
 
 My `.bashrc.ext` reads
+
         #begin .bashrc.ext
         [ -e $HOME/.dbgdot ] && echo "entering .bashrc.ext" >&2
 
