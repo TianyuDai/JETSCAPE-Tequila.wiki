@@ -27,3 +27,5 @@ My `.bashrc.ext` reads
 > [ -e $HOME/.dbgdot ] && echo "exiting .bashrc.ext" >&2
 >
 > #end .bashrc.ext
+
+- Modify JETSCAPE compile file `JETSCAPE\`
