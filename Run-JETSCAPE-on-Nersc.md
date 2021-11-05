@@ -1,6 +1,6 @@
 ## Compile JETSCAPE properly on Nersc
 
-_Thanks to [Weiyao](https://github.com/keweiyao) and [Wenkai](https://github.com/KevinVan720) for helping me figure out this solution._
+_Thanks [Weiyao](https://github.com/keweiyao) and [Wenkai](https://github.com/KevinVan720) for helping me figure out this solution._
 
 - Modify `.bashrc.ext` in the home directory. Every time login to Nersc, command lines in `.bashrc.ext` will be automatically operated. Remember to load required modules and set required environment parameters in `.bashrc.ext`
 
