@@ -1,4 +1,7 @@
 ## Compile JETSCAPE properly on Nersc
+
+_Thanks to Weiyao and Wenkai for helping me figure out this solution. _
+
 - Modify `.bashrc.ext` in the home directory. Every time login to Nersc, command lines in `.bashrc.ext` will be automatically operated. Remember to load required modules and set required environment parameters in `.bashrc.ext`
 
 My `.bashrc.ext` reads
@@ -28,4 +31,5 @@ My `.bashrc.ext` reads
 >
 > #end .bashrc.ext
 
-- Modify JETSCAPE compile file `JETSCAPE\`
+- Modify JETSCAPE compile file `JETSCAPE/CMakeLists.txt` to properly find the path to `HDF5`. In the past, I could successfully compile JETSCAPE without modifying `JETSCAPE/CMakeLists.txt`. However, it does not work any more, probably due to some system updates on Nersc side. We have to 
+
