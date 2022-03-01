@@ -18,4 +18,4 @@ Set `nReuseHydro` to run several jet events for a certain hydro file. A possible
 ### Compare with JETSCAPE results
 - JETSCAPE has published 
 - Unfortunately, we cannot directly compare the public JETSCAPE results with STAT paper. STAT people actually used a LBT patch code (fixed coupling) when publishing the paper, which code is not included in public JETSCAPE repository. The default LBT code in public JETSCAPE is running coupling. 
-- When running LBT with vacuum MATTER using public JETSCAPE, we would better to choose $Q_0 = 2GeV$, while the coupling constant as $\alpha_s = 0.35$. 
+- When running LBT with vacuum MATTER using public JETSCAPE, we would better to choose $Q_0 = 2GeV$, while the coupling constant as $\alpha_s = 0.35$ to have enough energy loss. 
