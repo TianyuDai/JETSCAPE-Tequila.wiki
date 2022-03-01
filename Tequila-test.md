@@ -1,4 +1,5 @@
 ## Reproduce STAT paper hadron RAA
+### General steps
 - STAT group saves their hydro files in the globus endpoint `JETSCAPE-NEW`. 
 - The data for the paper [STAT paper](https://inspirehep.net/literature/1847995) is save in the path `/Production_Runs_for_Quenching/20180405_235533_production_AuAu200_0-70/` 
 - For the files in the corresponding folder, the generated hydro data is saved in `Results/input_x_20`. 
@@ -13,3 +14,8 @@ Set `nReuseHydro` to run several jet events for a certain hydro file. A possible
 - If we want to run for a better precision, we can submit 10 jobs for each pTHatBin. For each job, we should set a different value of `seed`! 
 - In XML file, we should set `maxT` to be 150 fm or 250 fm for JETSCAPE events with hydro input. `tStart` is the time to start jet calculation, but not the time to start hydro. `eCMforHadronization` should be set as half of center-of-mass energy. 
 - For AA collisions, we should use **nuclear modifications to parton densities**. STAT paper uses EPS09 LO results. In Pythia, we should set `PDF:useHardNPDFA`, `PDF:useHardNPDFB` as `on`, and also set `PDF:nPDFSetA`, `PDF:nPDFSetB` as `1`. 
+
+### Compare with JETSCAPE results
+- JETSCAPE has published 
+- Unfortunately, we cannot directly compare the public JETSCAPE results with STAT paper. STAT people actually used a LBT patch code (fixed coupling) when publishing the paper, which code is not included in public JETSCAPE repository. The default LBT code in public JETSCAPE is running coupling. 
+- When running LBT with vacuum MATTER using public JETSCAPE, we would better to choose $Q_0 = 2GeV$, while the coupling constant as $\alpha_s = 0.35$. 
