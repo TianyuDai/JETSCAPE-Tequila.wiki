@@ -52,3 +52,20 @@ My `.bashrc.ext` reads
         set( CMAKE_CXX_FLAGS  "${CMAKE_CXX_FLAGS} -DUSE_HDF5" )
         set( _hdf5_libs ${HDF5_CXX_LIB} ${HDF5_C_LIB} ${ZLIB} ${HDF5_HL_LIBRARIES})
         message(STATUS "HDF5 include dir and libs : ${HDF5_INCLUDE_DIRS} ${_hdf5_libs} ")
+
+## Submit jobs to Nersc using Taskfarmer
+The bash file to submit jobs is like
+> #!/bin/bash
+> #SBATCH -n 48 -c 64
+> #SBATCH --time=10:00:00
+> #SBATCH --qos=regular
+> #SBATCH --mail-type ALL
+> #SBATCH --mail-user xxx@xx.xx
+> #SBATCH --constraint=haswell
+> #SBATCH --output /global/cscratch1/sd/%u/slurm/%x-%j.out
+> #SBATCH --error  /global/cscratch1/sd/%u/slurm/%x-%j.err
+
+> export PATH=$PATH:/usr/common/tig/taskfarmer/1.5/bin:$(pwd)
+> export THREADS=32
+> cd /global/homes/t/td115/JETSCAPE3.4/JETSCAPE/build
+> runcommands.sh STAT_AuAu200_param_tasks_list.txt
