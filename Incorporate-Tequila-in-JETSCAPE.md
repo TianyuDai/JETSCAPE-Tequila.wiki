@@ -9,4 +9,7 @@
 ## Modify the compilation file
 Modify JETSCAPE/CMakeLists.txt
 - add `include_directories(./src/jet )`, `include_directories(./src/jet )` and `include_directories(./src/tools )` in section "Framework Directories"
-- 
+- add `"${CMAKE_SOURCE_DIR}/src/jet/"`, `"${CMAKE_SOURCE_DIR}/src/jet/Tequila"` and `"${CMAKE_SOURCE_DIR}/src/tools/"` in section "Installing Header and Library Files"
+
+Modify JETSCAPE/src/CMakeLists.txt
+- add `FILE(GLOB tequilasources jet/Tequila/*.cc)`, `set (SOURCES  ${SOURCES}  ${jetsources} ${tequilasources})`, `FILE(GLOB toolssources tools/*.cc)` and `set (SOURCES  ${SOURCES}  ${toolssources} )`
