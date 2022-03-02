@@ -13,3 +13,16 @@ Modify JETSCAPE/CMakeLists.txt
 
 Modify JETSCAPE/src/CMakeLists.txt
 - add `FILE(GLOB tequilasources jet/Tequila/*.cc)`, `set (SOURCES  ${SOURCES}  ${jetsources} ${tequilasources})`, `FILE(GLOB toolssources tools/*.cc)` and `set (SOURCES  ${SOURCES}  ${toolssources} )`
+
+## Modify module management file
+In src/framework/JetScape.cc, add
+> //   - Tequila
+>          else if (childElementName == "Tequila") {
+>            auto tequila =
+>              JetScapeModuleFactory::createInstance(childElementName);
+>            if (tequila) {
+>              jloss->Add(tequila);
+>              JSINFO << "JetScape::DetermineTaskList() -- Eloss: Added Tequila "
+>                        "to Eloss list.";
+>            }
+>          }
