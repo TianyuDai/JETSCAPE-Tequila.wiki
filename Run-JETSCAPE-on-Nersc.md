@@ -55,9 +55,10 @@ My `.bashrc.ext` reads
 
 ## Submit jobs to Nersc using Taskfarmer
 The bash file to submit jobs is like
-#!/bin/bash
-#SBATCH -n 48 -c 64
-#SBATCH --time=10:00:00
+
+    #!/bin/bash
+    #SBATCH -n 48 -c 64
+    #SBATCH --time=10:00:00
 #SBATCH --qos=regular
 #SBATCH --mail-type ALL
 #SBATCH --mail-user xxx@xx.xx
