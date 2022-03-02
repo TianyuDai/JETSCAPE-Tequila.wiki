@@ -69,4 +69,14 @@ The bash file to submit jobs is like
     export PATH=$PATH:/usr/common/tig/taskfarmer/1.5/bin:$(pwd)
     export THREADS=32
     cd /global/homes/t/td115/JETSCAPE3.4/JETSCAPE/build
-    runcommands.sh STAT_AuAu200_param_tasks_list.txt
+    runcommands.sh tasks_list.txt
+
+We use `tasks_list.txt` to break down a big job into multiple small steps. A typical `tasks_list.txt` reads
+
+    #!/usr/bin/env bash
+    
+    cd /global/homes/t/td115/JETSCAPE3.4/JETSCAPE/build && python3 AA_wrapper.py --task 0 --pTHatMin 1.000000 --pTHatMax 2.000000
+    cd /global/homes/t/td115/JETSCAPE3.4/JETSCAPE/build && python3 AA_wrapper.py --task 0 --pTHatMin 2.000000 --pTHatMax 3.000000
+    ...
+
+, where `AA_wrapper.py` is the python file to run JETSCAPE with proper parameters. 
