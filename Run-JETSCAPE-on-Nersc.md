@@ -71,7 +71,7 @@ TaskFarmer is a workflow manager on NERSC to coordinate single or multicore task
     cd /global/homes/t/td115/JETSCAPE3.4/JETSCAPE/build
     runcommands.sh tasks_list.txt
 
-We use `tasks_list.txt` to break down a big job into multiple small steps. A typical `tasks_list.txt` reads
+We use `tasks_list.txt` to break down a big job into multiple smaller tasks. A typical `tasks_list.txt` reads
 
     #!/usr/bin/env bash
     
@@ -80,3 +80,25 @@ We use `tasks_list.txt` to break down a big job into multiple small steps. A typ
     ...
 
 , where `AA_wrapper.py` is the python file to run JETSCAPE with proper parameters. 
+
+I write `AA_wrapper.py` for Tequila as
+
+    #!/usr/bin/env python
+    
+    import os
+    import xml.etree.ElementTree as ET
+    import argparse
+    
+    parser = argparse.ArgumentParser()
+    parser.add_argument('--task', type=int, help='parse task number to output')
+    parser.add_argument('--pTHatMin', type=float, help='parse minimum of pTHatBin')
+    parser.add_argument('--pTHatMax', type=float, help='parse maximum of pTHatBin')
+    args = parser.parse_args()
+    
+    new_pT_hat_min = args.pTHatMin
+    new_pT_hat_max = args.pTHatMax
+    task = args.task
+    
+    os.system('./runJetscape ../config/Tequila_%.6f_i%d.xml' %(new_pT_hat_min, task))
+
+`config/Tequila_x_id.xml` is the configuration file for Tequila tasks. We use different configuration file for different tasks. 
