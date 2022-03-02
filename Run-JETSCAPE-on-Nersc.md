@@ -53,8 +53,8 @@ My `.bashrc.ext` reads
         set( _hdf5_libs ${HDF5_CXX_LIB} ${HDF5_C_LIB} ${ZLIB} ${HDF5_HL_LIBRARIES})
         message(STATUS "HDF5 include dir and libs : ${HDF5_INCLUDE_DIRS} ${_hdf5_libs} ")
 
-## Submit jobs to Nersc using Taskfarmer
-The bash file to submit jobs is like
+## Submit jobs to Nersc using TaskFarmer
+TaskFarmer is a workflow manager on NERSC to coordinate single or multicore tasks. To apply TaskFarmer, we can write the submission file as
 
     #!/bin/bash
     #SBATCH -n 48 -c 64
