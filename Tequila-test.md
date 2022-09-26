@@ -1,6 +1,6 @@
 ## Reproduce STAT paper hadron RAA
 ### General steps
-- STAT group saves their hydro files in the globus endpoint `JETSCAPE-NEW`. 
+- STAT group saves their hydro files in the [Globus](https://www.globus.org/) endpoint `JETSCAPE-NEW`. 
 - The data for the paper [STAT paper](https://inspirehep.net/literature/1847995) is save in the path `/Production_Runs_for_Quenching/20180405_235533_production_AuAu200_0-70/` 
 - For the files in the corresponding folder, the generated hydro data is saved in `Results/input_x_20`. 
 - `x` in the folder name means the centrality of the events. For example, `input_5_20` means the centrality between 5% and 6%. 
